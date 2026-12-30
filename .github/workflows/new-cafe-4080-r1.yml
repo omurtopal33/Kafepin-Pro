@@ -1,0 +1,64 @@
+name: Yeni kafe 4.0.80 R1 kurulum manifesti
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/new-cafe-4080-r1.yml']
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original package and repair only the manifest
+        shell: python
+        run: |
+          import zipfile as z, json,hashlib,sys
+          h=lambda b:hashlib.sha256(b).hexdigest().upper()
+          p='ANA-SUNUCU/'
+          k=p+'kurulum-manifest.json'
+          src='KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80.zip'
+          dst='KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip'
+          assert h(open(src,'rb').read())=='084361818573FC1E237A42FC3674BE42D64B1C27AF849FED133321524AA67FA9'
+          a=z.ZipFile(src)
+          assert len(a.namelist())==len(set(a.namelist()))
+          m=json.loads(a.read(k))
+          m['version']='4.0.80'
+          for f in m['files']:
+           b=a.read(p+f['path'])
+           assert len(b)==f['bytes'] and h(b)==f['sha256'],f
+           f['size']=f['bytes']
+          print(len(m['files']), 'verified')
+          
+          with z.ZipFile(dst,'w') as out:
+           for x in a.infolist():
+            import copy
+            out.writestr(copy.copy(x),a.read(x) if x.filename!=k else json.dumps(m,ensure_ascii=False,indent=2).encode())
+          c=z.ZipFile(dst)
+          assert c.namelist()==a.namelist()
+          assert [n for n in c.namelist() if a.read(n)!=c.read(n)]==[k]
+          m=json.loads(c.read(k))
+          for f in m['files']:
+           b=c.read(p+f['path'])
+           assert len(b)==f['size'] and h(b)==f['sha256']
+          for suffix in ('','-GUI'):
+           t=c.read(p+'KafePin-Pro-Yeni-Kafe-Kur'+suffix+'.ps1').decode('utf-8-sig')
+           assert "$BaseVersion='"+m['version']+"'" in t
+          print(h(open(dst,'rb').read()),len(c.namelist()))
+          
+          from pathlib import Path
+          digest=h(Path(dst).read_bytes())
+          latest=Path('latest.json')
+          raw=latest.read_text()
+          assert json.loads(raw)['newCafeArtifact']==src
+          latest.write_text(raw.replace(src,dst).replace(h(Path(src).read_bytes()),digest))
+          Path(dst[:-4]+'.sha256.txt').write_text(digest+'  '+dst+'\n')
+          readme=Path('README.md')
+          readme.write_text(readme.read_text().replace(src,dst).replace('## Yeni Kafe kurulumu',"## Yeni Kafe kurulumu\n\n[4.0.80 R1 tam kurulum paketini indir](https://raw.githubusercontent.com/omurtopal33/Kafepin-Pro/main/KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip)\n\nR1 ile kurulum manifestine eksik sürüm ve 114 dosyanın boyut bilgisi (`size`) eklendi. Önceki ZIP yerine R1 paketini boş bir klasöre çıkarın. Uygulama dosyaları ve mevcut kafelerin güncelleme paketi değişmedi."))
+      - name: Publish verified R1
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.sha256.txt README.md latest.json
+          git commit -m "Publish new cafe installer 4.0.80 R1 with version and size metadata"
+          git push origin HEAD:main
