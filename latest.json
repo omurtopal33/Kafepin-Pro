@@ -34,7 +34,7 @@
   "baseStableArtifact": "KafePin-Pro-Update-v4.0.16-STABLE-FINAL.zip",
   "downloadUrl": "https://raw.githubusercontent.com/omurtopal33/Kafepin-Pro/main/KafePin-Pro-Update-v4.0.80-STABLE-FINAL.zip",
   "sha256": "9824A78AE8FDAD65148EDE131BD492E2763B6C498A5C34D2B3AD623E758CF695",
-  "newCafeArtifact": "KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80.zip",
-  "newCafeDownloadUrl": "https://raw.githubusercontent.com/omurtopal33/Kafepin-Pro/main/KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80.zip",
-  "newCafeSha256": "084361818573FC1E237A42FC3674BE42D64B1C27AF849FED133321524AA67FA9"
+  "newCafeArtifact": "KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip",
+  "newCafeDownloadUrl": "https://raw.githubusercontent.com/omurtopal33/Kafepin-Pro/main/KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip",
+  "newCafeSha256": "6012704DA9BAA6E87C9A99EC2F30D2B8C6A17058CC70AB6F4488E61FE046631A"
 }

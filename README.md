@@ -3,14 +3,18 @@
 ## Güncel sürüm düzeni
 
 - **v4.0.80 STABLE/FINAL:** Güncel saha sürümüdür; mevcut çalışan KafePin Pro ve Mining Pro yapısı kilitlenmiştir.
-- **Yeni kafe dağıtımı:** `KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80.zip` çevrimdışı tam kurulum paketidir.
+- **Yeni kafe dağıtımı:** `KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip` çevrimdışı tam kurulum paketidir.
 - Yeni-kafe kurulumunda Mining Pro bağımsız olarak sorulur; bütün cüzdan ve API alanları boş gelir.
 - Ara sürümlerin tek tek kurulması gerekmez.
 - TEST paketleri STABLE dağıtım kaynağı değildir; `latest.json` yalnız güncel STABLE güncellemeyi gösterir.
 
 ## Yeni Kafe kurulumu
 
-1. `KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80.zip` içindeki `KURULUMU_BASLAT.cmd` çalıştırılır.
+[4.0.80 R1 tam kurulum paketini indir](https://raw.githubusercontent.com/omurtopal33/Kafepin-Pro/main/KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip)
+
+R1 ile kurulum manifestine eksik sürüm ve 114 dosyanın boyut bilgisi (`size`) eklendi. Önceki ZIP yerine R1 paketini boş bir klasöre çıkarın. Uygulama dosyaları ve mevcut kafelerin güncelleme paketi değişmedi.
+
+1. `KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip` içindeki `KURULUMU_BASLAT.cmd` çalıştırılır.
 2. Kurucu internet olmasa da v4.0.80 FINAL tabanını kurabilir.
 3. İnternet varsa `latest.json` kontrol edilir; daha yeni STABLE varsa doğrudan güncel kümülatif STABLE'a yükseltilir.
 4. Ara update sürümleri kurulmaz.
@@ -49,7 +53,7 @@ PRO klasör düzeni korunur:
 
 Korunacak temel dağıtımlar:
 
-- `KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80.zip` — yeni kafe çevrimdışı tam kurulum.
+- `KafePin-Pro-Yeni-Kafe-FINAL-v4.0.80-R1.zip` — yeni kafe çevrimdışı tam kurulum.
 - `KafePin-Client-v3.1.64.zip` — eşleşen Client dağıtımı.
 - Güncel `KafePin-Pro-Update-v4.0.80-STABLE-FINAL.zip` — aktif STABLE update.
 
